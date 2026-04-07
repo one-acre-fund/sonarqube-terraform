@@ -102,6 +102,9 @@ done
 # Set sonar.core.serverBaseURL via SonarQube Web API using default admin credentials
 curl -u admin:admin -X POST "http://localhost:9000/api/settings/set?key=sonar.core.serverBaseURL&value=https://$DOMAIN_NAME"
 
+# Configure new code period to track changes since previous version (recommended for CI/CD)
+curl -u admin:admin -X POST "http://localhost:9000/api/settings/set?key=sonar.projectManager.new_code_period_type&value=PREVIOUS_VERSION"
+
 # Reset SonarQube admin password via SonarQube Web API using default admin credentials
 curl -u admin:admin -X POST "http://localhost:9000/api/users/change_password?login=admin&password=$ADMIN_PASSWORD&previousPassword=admin"
 
